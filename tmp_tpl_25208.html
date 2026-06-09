@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#95a5a6", "font": {"color": "black"}, "id": "firebird.USERS", "label": "USERS", "shape": "dot", "size": 15, "title": "**Tabelle:** USERS\n**Schema:** firebird\n\n**Attribute:**\n- **USR_ID**: Prim\u00e4rschl\u00fcssel: Die eindeutige interne Kennung. (Typ: integer)\n- **USR_UPR_ID**: Funktionales Logik-Element. (Typ: integer)\n- **USR_LAN_ID**: Funktionales Logik-Element. (Typ: integer)\n- **USR_PICTURE**: Funktionales Logik-Element. (Typ: blob)\n- **USR_RSB_ID**: Funktionales Logik-Element. (Typ: integer)\n- **USR_SHOW_RESPONS**: Funktionales Logik-Element. (Typ: char)\n- **USR_UGR_ID**: Funktionales Logik-Element. (Typ: integer)\n- **USR_AAF_ID**: Funktionales Logik-Element. (Typ: integer)\n- **USR_XSTATUS**: Funktionales Logik-Element. (Typ: integer)\n- **USR_PICTURE2**: Funktionales Logik-Element. (Typ: blob)\n- **USR_ORDERING_UGR_ID**: Funktionales Logik-Element. (Typ: integer)\n- **USR_ORDERONLYORI**: Funktionales Logik-Element. (Typ: char)\n- **USR_SPL_UGR_ID**: Funktionales Logik-Element. (Typ: integer)\n- **USR_USERNAME**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_FIRSTNAME**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_LASTNAME**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_EMAIL**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_PHONE**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_FAX**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_SIGN**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_PASSWORD**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_USERDBLOGIN**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_USERDBPASS**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_USERDBROLE**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_COOKIE**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_SERVICEDESKUSER**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_SERVICEDESKPASSWORD**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_DISABLECOPYPASTE**: Funktionales Logik-Element. (Typ: char)\n- **USR_FUNCTION**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_ROLE**: Funktionales Logik-Element. (Typ: integer)\n- **USR_ROLE2**: Funktionales Logik-Element. (Typ: integer)\n- **USR_ROLE3**: Funktionales Logik-Element. (Typ: integer)\n- **USR_ROLE4**: Funktionales Logik-Element. (Typ: integer)\n- **USR_ALLOWEDTOCOLLECTDATA**: Funktionales Logik-Element. (Typ: char)\n- **USR_ALLOWEDDATE**: Funktionales Logik-Element. (Typ: timestamp)\n- **USR_MOBILE**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_SERVICEDESKTOKEN**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_CLOUDPASSWORD**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_DASHBOARD**: Funktionales Logik-Element. (Typ: blob)\n- **USR_ACCANTUMUSER**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_ACCANTUMPASSWORD**: Funktionales Logik-Element. (Typ: varchar)\n- **USR_ACCUSERID**: Funktionales Logik-Element. (Typ: varchar)\n"}, {"color": "#95a5a6", "font": {"color": "black"}, "id": "firebird.ADDRESSFORM", "label": "ADDRESSFORM", "shape": "dot", "size": 15, "title": "**Tabelle:** ADDRESSFORM\n**Schema:** firebird\n\n**Attribute:**\n- **AAF_ID**: Prim\u00e4rschl\u00fcssel: Die eindeutige interne Kennung. (Typ: integer)\n- **AAF_CREATED**: Audit: Zeitstempel der Erstellung. (Typ: timestamp)\n- **AAF_CREATEDBY**: Funktionales Logik-Element. (Typ: integer)\n- **AAF_MODIFIED**: Audit: Zeitstempel der letzten \u00c4nderung. (Typ: timestamp)\n- **AAF_MODIFIEDBY**: Funktionales Logik-Element. (Typ: integer)\n- **AAF_LAN_ID**: Funktionales Logik-Element. (Typ: integer)\n- **AAF_ISPERSON**: Funktionales Logik-Element. (Typ: char)\n- **AAF_DESIGNATION**: Funktionales Logik-Element. (Typ: varchar)\n- **AAF_ADDRESSFORM**: Funktionales Logik-Element. (Typ: varchar)\n- **AAF_LETTERFORM**: Funktionales Logik-Element. (Typ: varchar)\n"}, {"color": "#95a5a6", "font": {"color": "black"}, "id": "firebird.LANGUAGES", "label": "LANGUAGES", "shape": "dot", "size": 15, "title": "**Tabelle:** LANGUAGES\n**Schema:** firebird\n\n**Attribute:**\n- **LAN_ID**: Prim\u00e4rschl\u00fcssel: Die eindeutige interne Kennung. (Typ: integer)\n- **LAN_NAME**: Bezeichnung: Beschreibender Name des Eintrags. (Typ: varchar)\n- **LAN_LOCALEID**: Funktionales Logik-Element. (Typ: varchar)\n"}, {"color": "#95a5a6", "font": {"color": "black"}, "id": "firebird.USERGROUPS", "label": "USERGROUPS", "shape": "dot", "size": 15, "title": "**Tabelle:** USERGROUPS\n**Schema:** firebird\n\n**Attribute:**\n- **UGR_ID**: Prim\u00e4rschl\u00fcssel: Die eindeutige interne Kennung. (Typ: integer)\n- **UGR_PARENTID**: Funktionales Logik-Element. (Typ: integer)\n- **UGR_GROUPNAME**: Funktionales Logik-Element. (Typ: varchar)\n"}, {"color": "#95a5a6", "font": {"color": "black"}, "id": "firebird.RESPONSIBILITYS", "label": "RESPONSIBILITYS", "shape": "dot", "size": 15, "title": "**Tabelle:** RESPONSIBILITYS\n**Schema:** firebird\n\n**Attribute:**\n- **RSB_ID**: Prim\u00e4rschl\u00fcssel: Die eindeutige interne Kennung. (Typ: integer)\n- **RSB_ISPRINT**: Funktionales Logik-Element. (Typ: char)\n- **RSB_ISAUTOFILL**: Funktionales Logik-Element. (Typ: char)\n- **RSB_USR_ID**: Funktionales Logik-Element. (Typ: integer)\n- **RSB_TEXT**: Funktionales Logik-Element. (Typ: varchar)\n- **RSB_ISFILLCURRENTUSER**: Funktionales Logik-Element. (Typ: char)\n- **RSB_SEQUENCE**: Funktionales Logik-Element. (Typ: integer)\n"}, {"color": "#95a5a6", "font": {"color": "black"}, "id": "firebird.USERPROFILES", "label": "USERPROFILES", "shape": "dot", "size": 15, "title": "**Tabelle:** USERPROFILES\n**Schema:** firebird\n\n**Attribute:**\n- **UPR_ID**: Prim\u00e4rschl\u00fcssel: Die eindeutige interne Kennung. (Typ: integer)\n- **UPR_PARENTID**: Funktionales Logik-Element. (Typ: integer)\n- **UPR_NAME**: Bezeichnung: Beschreibender Name des Eintrags. (Typ: varchar)\n"}, {"color": "#9b59b6", "font": {"color": "black"}, "id": "firebird.TEMPLATES", "label": "TEMPLATES", "shape": "dot", "size": 25, "title": "**Tabelle:** TEMPLATES\n**Schema:** firebird\n\n**Attribute:**\n- **TPL_ID**: Prim\u00e4rschl\u00fcssel: Eindeutige Kennung f\u00fcr die Reparaturvorlage. (Typ: integer)\n- **TPL_CREATED**: Audit: Zeitstempel der Erstellung. (Typ: timestamp)\n- **TPL_CREATEDBY**: Funktionales Logik-Element. (Typ: integer)\n- **TPL_MODIFIED**: Audit: Zeitstempel der letzten \u00c4nderung. (Typ: timestamp)\n- **TPL_MODIFIEDBY**: Funktionales Logik-Element. (Typ: integer)\n- **TPL_TPG_ID**: Funktionales Logik-Element. (Typ: integer)\n- **TPL_CONTENTS**: Funktionales Logik-Element. (Typ: blob)\n- **TPL_LAN_ID**: Funktionales Logik-Element. (Typ: integer)\n- **TPL_ISFORSPEEDCALC**: Schnellangebots-Flag: 1 = Optimiert f\u00fcr schnelle Preiskalkulation. (Typ: char)\n- **TPL_TPL_ID**: Elternvorlage: Verweist auf eine \u00fcbergeordnete Vorlage f\u00fcr \u0027Pakete\u0027. (Typ: integer)\n- **TPL_NAME**: Vorlagenname: Die Bezeichnung, mit der ein Verk\u00e4ufer die Reparaturart findet. (Typ: varchar)\n- **TPL_IMAGE**: Funktionales Logik-Element. (Typ: blob)\n- **TPL_TYPE**: Vorlagenkategorie: Kategorisiert die Vorlage nach T\u00fcrtyp oder Service-Level. (Typ: integer)\n"}, {"color": "#f1c40f", "font": {"color": "black"}, "id": "firebird.TEMPLATEGROUPS", "label": "TEMPLATEGROUPS", "shape": "dot", "size": 35, "title": "**Tabelle:** TEMPLATEGROUPS\n**Schema:** firebird\n\n**Attribute:**\n- **TPG_ID**: Prim\u00e4rschl\u00fcssel: Die eindeutige interne Kennung. (Typ: integer)\n- **TPG_CREATED**: Audit: Zeitstempel der Erstellung. (Typ: timestamp)\n- **TPG_CREATEDBY**: Funktionales Logik-Element. (Typ: integer)\n- **TPG_MODIFIED**: Audit: Zeitstempel der letzten \u00c4nderung. (Typ: timestamp)\n- **TPG_MODIFIEDBY**: Funktionales Logik-Element. (Typ: integer)\n- **TPG_PARENTID**: Funktionales Logik-Element. (Typ: integer)\n- **TPG_UGR_ID**: Funktionales Logik-Element. (Typ: integer)\n- **TPG_NAME**: Bezeichnung: Beschreibender Name des Eintrags. (Typ: varchar)\n"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "firebird.USERS", "label": "FK", "to": "firebird.ADDRESSFORM", "width": 1}, {"arrows": "to", "from": "firebird.USERS", "label": "FK", "to": "firebird.LANGUAGES", "width": 1}, {"arrows": "to", "from": "firebird.USERS", "label": "FK", "to": "firebird.USERGROUPS", "width": 1}, {"arrows": "to", "from": "firebird.USERS", "label": "FK", "to": "firebird.RESPONSIBILITYS", "width": 1}, {"arrows": "to", "from": "firebird.USERS", "label": "FK", "to": "firebird.USERPROFILES", "width": 1}, {"arrows": "to", "from": "firebird.TEMPLATES", "label": "FK", "to": "firebird.USERS", "width": 1}, {"arrows": "to", "from": "firebird.TEMPLATES", "label": "FK", "to": "firebird.LANGUAGES", "width": 1}, {"arrows": "to", "from": "firebird.TEMPLATES", "label": "FK", "to": "firebird.TEMPLATEGROUPS", "width": 1}, {"arrows": "to", "from": "firebird.TEMPLATES", "label": "FK", "to": "firebird.TEMPLATES", "width": 1}, {"arrows": "to", "from": "firebird.TEMPLATEGROUPS", "label": "FK", "to": "firebird.USERS", "width": 1}, {"arrows": "to", "from": "firebird.TEMPLATEGROUPS", "label": "FK", "to": "firebird.TEMPLATEGROUPS", "width": 1}, {"arrows": "to", "from": "firebird.TEMPLATEGROUPS", "label": "FK", "to": "firebird.USERGROUPS", "width": 1}, {"arrows": "to", "from": "firebird.USERPROFILES", "label": "FK", "to": "firebird.USERPROFILES", "width": 1}, {"arrows": "to", "from": "firebird.ADDRESSFORM", "label": "FK", "to": "firebird.USERS", "width": 1}, {"arrows": "to", "from": "firebird.ADDRESSFORM", "label": "FK", "to": "firebird.LANGUAGES", "width": 1}, {"arrows": "to", "from": "firebird.RESPONSIBILITYS", "label": "FK", "to": "firebird.USERS", "width": 1}, {"arrows": "to", "from": "firebird.USERGROUPS", "label": "FK", "to": "firebird.USERGROUPS", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

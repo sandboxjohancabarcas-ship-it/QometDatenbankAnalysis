@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 500px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "font": {"color": "black"}, "id": "firebird.DOCUMENTS", "label": "DOCUMENTS", "shape": "dot", "size": 10, "title": "Table: firebird.DOCUMENTS\n\nAttributes:\n- DOC_ID\n- DOC_CREATED\n- DOC_CREATEDBY\n- DOC_MODIFIED\n- DOC_MODIFIEDBY\n- DOC_DGS_ID\n- DOC_DATE\n- DOC_UGR_ID\n- DOC_RJP_ID\n- DOC_SIZE\n- DOC_NAME\n- DOC_LOCATION\n- DOC_TYPE\n- DOC_KEYWORDS\n- DOC_CRAFTNOTEID\n- DOC_CRAFTNOTESYNCLAST\n- DOC_KIND\n- DOC_UID"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "firebird.USERS", "label": "USERS", "shape": "dot", "size": 10, "title": "Table: firebird.USERS\n\nAttributes:\n- USR_ID\n- USR_UPR_ID\n- USR_LAN_ID\n- USR_PICTURE\n- USR_RSB_ID\n- USR_SHOW_RESPONS\n- USR_UGR_ID\n- USR_AAF_ID\n- USR_XSTATUS\n- USR_PICTURE2\n- USR_ORDERING_UGR_ID\n- USR_ORDERONLYORI\n- USR_SPL_UGR_ID\n- USR_USERNAME\n- USR_FIRSTNAME\n- USR_LASTNAME\n- USR_EMAIL\n- USR_PHONE\n- USR_FAX\n- USR_SIGN\n- USR_PASSWORD\n- USR_USERDBLOGIN\n- USR_USERDBPASS\n- USR_USERDBROLE\n- USR_COOKIE\n- USR_SERVICEDESKUSER\n- USR_SERVICEDESKPASSWORD\n- USR_DISABLECOPYPASTE\n- USR_FUNCTION\n- USR_ROLE\n- USR_ROLE2\n- USR_ROLE3\n- USR_ROLE4\n- USR_ALLOWEDTOCOLLECTDATA\n- USR_ALLOWEDDATE\n- USR_MOBILE\n- USR_SERVICEDESKTOKEN\n- USR_CLOUDPASSWORD\n- USR_DASHBOARD\n- USR_ACCANTUMUSER\n- USR_ACCANTUMPASSWORD\n- USR_ACCUSERID"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "firebird.ACCANTUMIMPORT", "label": "ACCANTUMIMPORT", "shape": "dot", "size": 10, "title": "Table: firebird.ACCANTUMIMPORT\n\nAttributes:\n- ACI_ID\n- ACI_CREATED\n- ACI_CREATEDBY\n- ACI_MODIFIED\n- ACI_MODIFIEDBY\n- ACI_STATUS\n- ACI_DOCNAME\n- ACI_DOCDESCR\n- ACI_DOCREFERENCE\n- ACI_DOCARCHIVINGDATE\n- ACI_UID\n- ACI_INVOICENR\n- ACI_INVOICEDATE\n- ACI_INBOXDATE\n- ACI_FROM\n- ACI_TO\n- ACI_NUMBER\n- ACI_NAME\n- ACI_NET\n- ACI_GROSS\n- ACI_REFERENCE\n- ACI_CURRENCY\n- ACI_VEHICLE\n- ACI_IBAN\n- ACI_VATID\n- ACI_XMLDATA\n- ACI_XMLDATATAB\n- ACI_SUP_ID\n- ACI_SIN_ID\n- ACI_DOC_ID\n- ACI_REFERENCE2\n- ACI_LOGDATA\n- ACI_NORCNOTFOUND\n- ACI_NMATNOTFOUND\n- ACI_ORD_ID\n- ACI_COC_ID\n- ACI_ISCREDITNOTE\n- ACI_DOCTYPE\n- ACI_MVA_ID"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "firebird.COSTCENTER", "label": "COSTCENTER", "shape": "dot", "size": 10, "title": "Table: firebird.COSTCENTER\n\nAttributes:\n- COC_ID\n- COC_CREATED\n- COC_CREATEDBY\n- COC_MODIFIED\n- COC_MODIFIEDBY\n- COC_COG_ID\n- COC_TIA_ID\n- COC_BSM_ID\n- COC_TYPE\n- COC_CEX_ID\n- COC_NOBDE\n- COC_CHECK_TIA_ID\n- COC_DISABLED\n- COC_NR\n- COC_NAME\n- COC_EXTERNALNAME\n- COC_PRC_ID\n- COC_PLC_ID\n- COC_HIDESTAFFPLANNING\n- COC_SUBTYPE\n- COC_XSTATUS"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "firebird.MATVARIANT", "label": "MATVARIANT", "shape": "dot", "size": 10, "title": "Table: firebird.MATVARIANT\n\nAttributes:\n- MVA_ID\n- MVA_CREATED\n- MVA_CREATEDBY\n- MVA_MODIFIED\n- MVA_MODIFIEDBY\n- MVA_BMA_ID\n- MVA_STOCK_MQU_ID\n- MVA_DEALERWEIGHT\n- MVA_NORMWEIGHT\n- MVA_PROFILESURFACEFACTOR\n- MVA_LAST_SUP_ID\n- MVA_LASTBUYDATE\n- MVA_MAIN_SUP_ID\n- MVA_CALCULATIONFACTOR\n- MVA_CALCULATIONFACTORTYPE\n- MVA_MCR_ID\n- MVA_EXD_ID\n- MVA_PICTURE\n- MVA_FAST_CONSTRUCTION\n- MVA_MAT_ID\n- MVA_CLIPPINGTYPE\n- MVA_MVD_ID\n- MVA_TYPE\n- MVA_DCC_ID\n- MVA_ORG_ID\n- MVA_MEC_ID\n- MVA_STO_ID\n- MVA_STOCKITEM\n- MVA_ICMPRICEREPLACE\n- MVA_MST_ID\n- MVA_NCO_ID\n- MVA_RESTOCKTIME\n- MVA_REPLACEMENT\n- MVA_COMMODITYDESCRIPTION\n- MVA_XSTATUS\n- MVA_MTY_ID\n- MVA_COMMODITYSTATUS\n- MVA_COMMODITYPOSTCALC\n- MVA_BATCHSIZE\n- MVA_REORDERPOINT\n- MVA_MATERIALPLANNER_ID\n- MVA_FAVORITE\n- MVA_MAIN_DRA_ID\n- MVA_HOUR_INVOICE\n- MVA_HOUR_WAGE\n- MVA_NOPRICEUPDATE\n- MVA_NOTDISCOUNTABLE\n- MVA_FAC_ID\n- MVA_MATCHCODE\n- MVA_NAME\n- MVA_NORM\n- MVA_SEARCHCODE\n- MVA_SEARCHCODETR\n- MVA_DISPLAYNAME\n- MVA_ITEMNR\n- MVA_COMMODITY_NR\n- MVA_EAN_NR\n- MVA_EPC_NR\n- MVA_DRAWINGNR\n- MVA_INFORMATION\n- MVA_REMARK\n- MVA_PE\n- MVA_SUBSTITUTE_ID\n- MVA_RODLENGTH\n- MVA_VAT_ID"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "firebird.ORDERS", "label": "ORDERS", "shape": "dot", "size": 10, "title": "Table: firebird.ORDERS\n\nAttributes:\n- ORD_ID\n- ORD_CREATED\n- ORD_CREATEDBY\n- ORD_MODIFIED\n- ORD_MODIFIEDBY\n- ORD_CIC_ID\n- ORD_CALCTYPE\n- ORD_COS_ID\n- ORD_SEC_CUS_ID\n- ORD_DELIVERY_ACP_ID\n- ORD_INVOICE_ACP_ID\n- ORD_RCR_ID\n- ORD_DCC_ID\n- ORD_LOGIOBJECT\n- ORD_ORDER_ACP_ID\n- ORD_PRJ_ID\n- ORD_CREATIONDATE\n- ORD_ARCHIVINGDATE\n- ORD_ORT_ID\n- ORD_ORS_ID\n- ORD_PRC_ID\n- ORD_CUS_ID\n- ORD_ORDER_ADA_ID\n- ORD_DELIVERY_ADA_ID\n- ORD_INVOICE_ADA_ID\n- ORD_TOP_ID\n- ORD_TOD_ID\n- ORD_TOS_ID\n- ORD_LAN_ID\n- ORD_ORDER_ACP_ID2\n- ORD_DELIVERY_ACP_ID2\n- ORD_INVOICE_ACP_ID2\n- ORD_ORIGINAL_ID\n- ORD_SYM_ID\n- ORD_AD_DATE\n- ORD_AD_DATE2\n- ORD_FC_CUR_ID\n- ORD_FC_CTT_ID\n- ORD_WKF_ID\n- ORD_SUBJECT_TXM_ID\n- ORD_INTRO_TXM_ID\n- ORD_FINAL_TXM_ID\n- ORD_ORDERVALUE\n- ORD_INVOICEDVALUE\n- ORD_SALVAGEVALUE\n- ORD_MECOSTTOTAL\n- ORD_WECOSTTOTAL\n- ORD_SECOSTTOTAL\n- ORD_ETH_ID\n- ORD_EPR_ID\n- ORD_NR_PRAEFIX\n- ORD_NR\n- ORD_NR_SUFFIX\n- ORD_NAME\n- ORD_NAME2\n- ORD_NAME3\n- ORD_NAME4\n- ORD_CUSTOMERORDERNR1\n- ORD_CUSTOMERORDERNR2\n- ORD_PLN_EXPORT_TYPE\n- ORD_SEND_CIN_TYPE\n- ORD_SEND_CIN_EMAIL\n- ORD_INFORMATION\n- ORD_SUBJECT_TEXT\n- ORD_INTRO_TEXT\n- ORD_FINAL_TEXT\n- ORD_INVOICEDATE\n- ORD_INVOICENR\n- ORD_CRAFTNOTEID\n- ORD_CRAFTNOTESYNCLAST\n- ORD_CAUSALE\n- ORD_CRAFTNOTEDISABLED\n- ORD_CRAFTNOTEERROR\n- ORD_BUYER_REFERENCE\n- ORD_CRAFTNOTETIMESSYNCLAST\n- ORD_CRAFTNOTETIMESID\n- ORD_TIPODATO\n- ORD_RIFERIMENTOTESTO\n- ORD_RIFERIMENTODATA\n- ORD_CUS_DEBITMEMO\n- ORD_CSD_ID\n- ORD_GLOBAL_ID\n- ORD_XRECH_EXTENDED\n- ORD_WEIGHTSURCHARGEDATE\n- ORD_EFP_ID\n- ORD_OCN_ID"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "firebird.SUPPLIERINVOICE", "label": "SUPPLIERINVOICE", "shape": "dot", "size": 10, "title": "Table: firebird.SUPPLIERINVOICE\n\nAttributes:\n- SIN_ID\n- SIN_CREATED\n- SIN_CREATEDBY\n- SIN_MODIFIED\n- SIN_MODIFIEDBY\n- SIN_INBOXDATE\n- SIN_DCC_ID\n- SIN_AD_DATE\n- SIN_AD_DATE2\n- SIN_VAT_DELTA\n- SIN_CTT_ID\n- SIN_FREEFORPAYMENT\n- SIN_ISCANCELLED\n- SIN_NOTFORACCOUNTING\n- SIN_GROSSPRICE\n- SIN_FOREIGNNETAMOUNT\n- SIN_FOREIGNGROSSPRICE\n- SIN_CASHDISCOUNTDATE1\n- SIN_CASHDISCOUNTRATE1\n- SIN_CASHDISCOUNTDATE2\n- SIN_CASHDISCOUNTRATE2\n- SIN_CASHDISCOUNTDATE3\n- SIN_CASHDISCOUNTRATE3\n- SIN_GROSSPRICEDATE\n- SIN_SUP_ID\n- SIN_INVOICEDATE\n- SIN_NETAMOUNT\n- SIN_VAT\n- SIN_PAYEDAMOUNT\n- SIN_RETENTIONAMOUNT\n- SIN_REDUCTIONAMOUNT\n- SIN_TOP_ID\n- SIN_CUR_ID\n- SIN_SUP_DEBITMEMO\n- SIN_VALUTADATE\n- SIN_BCTYPE\n- SIN_ADB_ID\n- SIN_REMINDERAMOUNT\n- SIN_CASHDISCOUNTAMOUNT1\n- SIN_CASHDISCOUNTAMOUNT2\n- SIN_CASHDISCOUNTAMOUNT3\n- SIN_OUTSTANDINGAMOUNT\n- SIN_IS_PARTIALINVOICE\n- SIN_IS_FINALINVOICE\n- SIN_DEMANDNETAMOUNT\n- SIN_ISSELECTED\n- SIN_NOTDISCOUNTABLE\n- SIN_ORDER_ONS_NR\n- SIN_INVOICENR\n- SIN_OWNNUMBER\n- SIN_USTID\n- SIN_ESRREFNR\n- SIN_BCPARTICIPANTNR\n- SIN_DMS_REFNR\n- SIN_DELIVERYNOTENR\n- SIN_REMARK\n- SIN_EXPORTED\n- SIN_EXTERNALSOFTWAREID\n- SIN_EXTERNALSOFTWARENAME\n- SIN_DEMANDGROSSAMOUNT"}, {"color": "#97c2fc", "font": {"color": "black"}, "id": "firebird.SUPPLIER", "label": "SUPPLIER", "shape": "dot", "size": 10, "title": "Table: firebird.SUPPLIER\n\nAttributes:\n- SUP_ID\n- SUP_CREATED\n- SUP_CREATEDBY\n- SUP_MODIFIED\n- SUP_MODIFIEDBY\n- SUP_CREDITLIMIT\n- SUP_BONUS\n- SUP_ORD_BLOCK\n- SUP_DEBITMEMO\n- SUP_FAC_ID\n- SUP_EXPORTED\n- SUP_NOTFORACCOUNTING\n- SUP_STA_ID\n- SUP_SUPPLIERSINCE\n- SUP_SHOWREMARK\n- SUP_ADA_ID\n- SUP_CUR_ID\n- SUP_TOP_ID\n- SUP_TOS_ID\n- SUP_TOD_ID\n- SUP_MEC_ID\n- SUP_CINOTFORACCOUNTING\n- SUP_NOTFORACCOUNTING2\n- SUP_VAT_ID\n- SUP_ARTYPE\n- SUP_ARTAXLAND\n- SUP_ARVALID_TO\n- SUP_ARREMINDTIME\n- SUP_ARREMINDERSENT\n- SUP_ARUSR_ID\n- SUP_XSTATUS\n- SUP_FORWARDINGCHARGES\n- SUP_PACKAGINGCHARGES\n- SUP_SUPPLIERASSESSMENT\n- SUP_RATING\n- SUP_MAT_FAC_ID\n- SUP_NR\n- SUP_CUSTOMERNR\n- SUP_TOPRECEIVERNAME\n- SUP_ARTAXCHECKNR\n- SUP_MVA_ID\n- SUP_REMARK\n- SUP_BC_USE_OWN\n- SUP_BC_OWN_DEF\n- SUP_BC_USE_CONDITION\n- SUP_BC_ALLOW_EDIT\n- SUP_COC_ID\n- SUP_ACCIMP_MKO_ID\n- SUP_ACCIMPLINE_MKO_ID\n- SUP_ACCIMPLINECONF\n- SUP_ORC_ID"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#2ecc71", "from": "firebird.DOCUMENTS", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.DOCUMENTS", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.ACCANTUMIMPORT", "label": "FK", "to": "firebird.COSTCENTER", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.ACCANTUMIMPORT", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.ACCANTUMIMPORT", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.ACCANTUMIMPORT", "label": "FK", "to": "firebird.DOCUMENTS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.ACCANTUMIMPORT", "label": "FK", "to": "firebird.MATVARIANT", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.ACCANTUMIMPORT", "label": "FK", "to": "firebird.ORDERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.ACCANTUMIMPORT", "label": "FK", "to": "firebird.SUPPLIERINVOICE", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.ACCANTUMIMPORT", "label": "FK", "to": "firebird.SUPPLIER", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.MATVARIANT", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.MATVARIANT", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.MATVARIANT", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.MATVARIANT", "label": "FK", "to": "firebird.SUPPLIER", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.MATVARIANT", "label": "FK", "to": "firebird.SUPPLIER", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.COSTCENTER", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.COSTCENTER", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.ORDERS", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.ORDERS", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.ORDERS", "label": "FK", "to": "firebird.ORDERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.SUPPLIERINVOICE", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.SUPPLIERINVOICE", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.SUPPLIERINVOICE", "label": "FK", "to": "firebird.SUPPLIER", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.SUPPLIER", "label": "FK", "to": "firebird.COSTCENTER", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.SUPPLIER", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.SUPPLIER", "label": "FK", "to": "firebird.USERS", "width": 2}, {"arrows": "to", "color": "#2ecc71", "from": "firebird.SUPPLIER", "label": "FK", "to": "firebird.MATVARIANT", "width": 2}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
